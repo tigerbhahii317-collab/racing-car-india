@@ -1,0 +1,54 @@
+name: Build Android AAB
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK & Capacitor
+        run: |
+          mkdir -p android-wrapper
+          cd android-wrapper
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Racing Car India" "com.tigerbhahii.racingcarindia" --web-dir=../www
+          mkdir -p ../www
+          npx cap add android
+
+      - name: Sync web assets
+        run: |
+          cd android-wrapper
+          npx cap copy android
+
+      - name: Build release AAB
+        run: |
+          cd android-wrapper/android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: racing-car-india-aab
+          path: android-wrapper/android/app/build/outputs/bundle/release/*.aab
