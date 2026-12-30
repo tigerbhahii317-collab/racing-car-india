@@ -2,307 +2,96 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Racing Car India - 3D Expressway</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Racing Car India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Complete Offline CSS - Zero External Dependencies */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-        html, body {
-            width: 100%; height: 100%; overflow: hidden;
-            background: #040712; color: #f8fafc;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            touch-action: manipulation;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-        #gameCanvas { z-index: 1; }
-        #fxCanvas { z-index: 15; pointer-events: none; }
 
-        .hidden { display: none !important; }
-        .fixed { position: fixed; }
-        .inset-0 { inset: 0; }
-        .inset-x-0 { left: 0; right: 0; }
-        .top-0 { top: 0; }
-        .bottom-0 { bottom: 0; }
-        .z-20 { z-index: 20; }
-        .z-30 { z-index: 30; }
-        .z-40 { z-index: 40; }
-        .z-50 { z-index: 50; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+            background: #050811;
+            color: #f8fafc;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            touch-action: none;
+        }
 
-        .flex { display: flex; }
-        .inline-flex { display: inline-flex; }
-        .flex-col { flex-direction: column; }
-        .flex-row-reverse { flex-direction: row-reverse; }
-        .flex-wrap { flex-wrap: wrap; }
-        .flex-1 { flex: 1 1 0%; }
-        .shrink { flex-shrink: 1; }
-        .shrink-0 { flex-shrink: 0; }
-        .items-center { align-items: center; }
-        .items-start { align-items: flex-start; }
-        .items-end { align-items: flex-end; }
-        .items-baseline { align-items: baseline; }
-        .justify-center { justify-content: center; }
-        .justify-between { justify-content: space-between; }
+        #gameCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            display: block;
+            z-index: 1;
+        }
 
-        .grid { display: grid; }
-        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .gap-1 { gap: 0.25rem; }
-        .gap-1\.5 { gap: 0.375rem; }
-        .gap-2 { gap: 0.5rem; }
-        .gap-2\.5 { gap: 0.625rem; }
-        .gap-3 { gap: 0.75rem; }
-
-        .space-y-1 > * + * { margin-top: 0.25rem; }
-        .space-y-1\.5 > * + * { margin-top: 0.375rem; }
-        .space-y-2\.5 > * + * { margin-top: 0.625rem; }
-        .space-y-3 > * + * { margin-top: 0.75rem; }
-        .space-y-4 > * + * { margin-top: 1rem; }
-        .space-y-5 > * + * { margin-top: 1.25rem; }
-
-        .w-full { width: 100%; }
-        .w-px { width: 1px; }
-        .w-12 { width: 3rem; }
-        .w-14 { width: 3.5rem; }
-        .w-16 { width: 4rem; }
-        .h-2 { height: 0.5rem; }
-        .h-2\.5 { height: 0.625rem; }
-        .h-7 { height: 1.75rem; }
-        .h-9 { height: 2.25rem; }
-        .h-14 { height: 3.5rem; }
-        .h-auto { height: auto; }
-        .h-full { height: 100%; }
-        .min-w-0 { min-width: 0; }
-        .min-w-\[120px\] { min-width: 120px; }
-        .min-w-\[155px\] { min-width: 155px; }
-        .max-w-sm { max-width: 24rem; }
-        .max-w-md { max-width: 28rem; }
-        .max-w-lg { max-width: 32rem; }
-        .max-w-5xl { max-width: 64rem; }
-        .max-h-\[85dvh\] { max-height: 85dvh; }
-        .max-h-\[88dvh\] { max-height: 88dvh; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .ml-2 { margin-left: 0.5rem; }
-        .ml-auto { margin-left: auto; }
-        .mt-0\.5 { margin-top: 0.125rem; }
-        .mt-1 { margin-top: 0.25rem; }
-        .mt-1\.5 { margin-top: 0.375rem; }
-        .mb-2 { margin-bottom: 0.5rem; }
-
-        .p-3 { padding: 0.75rem; }
-        .p-4 { padding: 1rem; }
-        .p-5 { padding: 1.25rem; }
-        .p-6 { padding: 1.5rem; }
-        .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
-        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-        .px-4 { padding-left: 1rem; padding-right: 1rem; }
-        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
-        .pt-1 { padding-top: 0.25rem; }
-        .pt-2 { padding-top: 0.5rem; }
-        .pr-1 { padding-right: 0.25rem; }
-
-        .overflow-hidden { overflow: hidden; }
-        .overflow-y-auto { overflow-y: auto; }
-        .pointer-events-none { pointer-events: none; }
-        .pointer-events-auto { pointer-events: auto; }
-        .cursor-not-allowed { cursor: not-allowed; }
-        .opacity-50 { opacity: 0.5; }
-        .block { display: block; }
-        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-        .rounded { border-radius: 0.25rem; }
-        .rounded-lg { border-radius: 0.5rem; }
-        .rounded-xl { border-radius: 0.75rem; }
-        .rounded-2xl { border-radius: 1rem; }
-        .rounded-3xl { border-radius: 1.5rem; }
-        .rounded-full { border-radius: 9999px; }
-
-        .border { border: 1px solid rgba(148, 163, 184, 0.25); }
-        .border-t { border-top: 1px solid rgba(30, 41, 59, 1); }
-        .border-slate-500\/40 { border-color: rgba(100, 116, 139, 0.4); }
-        .border-slate-700 { border-color: #334155; }
-        .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.7); }
-        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
-        .border-slate-800 { border-color: #1e293b; }
-        .border-slate-800\/60 { border-color: rgba(30, 41, 59, 0.6); }
-        .border-rose-400\/40 { border-color: rgba(251, 113, 133, 0.4); }
-        .border-rose-400\/50 { border-color: rgba(251, 113, 133, 0.5); }
-        .border-rose-400\/30 { border-color: rgba(251, 113, 133, 0.3); }
-        .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
-        .border-sky-300 { border-color: #7dd3fc; }
-        .border-sky-400\/30 { border-color: rgba(56, 189, 248, 0.3); }
-        .border-sky-400\/40 { border-color: rgba(56, 189, 248, 0.4); }
-        .border-sky-500\/30 { border-color: rgba(14, 165, 233, 0.3); }
-        .border-amber-200\/40 { border-color: rgba(253, 230, 138, 0.4); }
-        .border-amber-300\/50 { border-color: rgba(252, 211, 77, 0.5); }
-        .border-amber-400\/30 { border-color: rgba(251, 191, 36, 0.3); }
-        .border-amber-400\/35 { border-color: rgba(251, 191, 36, 0.35); }
-        .border-emerald-200\/40 { border-color: rgba(167, 243, 208, 0.4); }
-        .border-emerald-400\/50 { border-color: rgba(52, 211, 153, 0.5); }
-
-        .text-left { text-align: left; }
-        .text-center { text-align: center; }
-        .text-right { text-align: right; }
-        .uppercase { text-transform: uppercase; }
-        .tabular-nums { font-variant-numeric: tabular-nums; }
-        .leading-none { line-height: 1; }
-        .leading-tight { line-height: 1.25; }
-        .leading-relaxed { line-height: 1.625; }
-        .tracking-tight { letter-spacing: -0.025em; }
-        .tracking-wide { letter-spacing: 0.025em; }
-        .tracking-wider { letter-spacing: 0.05em; }
-        .tracking-widest { letter-spacing: 0.1em; }
-
-        .text-\[10px\] { font-size: 10px; }
-        .text-\[11px\] { font-size: 11px; }
-        .text-xs { font-size: 0.75rem; }
-        .text-sm { font-size: 0.875rem; }
-        .text-base { font-size: 1rem; }
-        .text-lg { font-size: 1.125rem; }
-        .text-xl { font-size: 1.25rem; }
-        .text-2xl { font-size: 1.5rem; }
-        .text-3xl { font-size: 1.875rem; }
-        .text-4xl { font-size: 2.25rem; }
-        .text-6xl { font-size: 3.75rem; }
-
-        .font-bold { font-weight: 700; }
-        .font-extrabold { font-weight: 800; }
-        .font-black { font-weight: 900; }
-
-        .text-white { color: #ffffff; }
-        .text-slate-100 { color: #f1f5f9; }
-        .text-slate-200 { color: #e2e8f0; }
-        .text-slate-300 { color: #cbd5e1; }
-        .text-slate-400 { color: #94a3b8; }
-        .text-slate-500 { color: #64748b; }
-        .text-slate-600 { color: #475569; }
-        .text-slate-950 { color: #020617; }
-        .text-rose-200 { color: #fecdd3; }
-        .text-rose-300 { color: #fda4af; }
-        .text-rose-400 { color: #fb7185; }
-        .text-sky-300 { color: #7dd3fc; }
-        .text-amber-300 { color: #fcd34d; }
-        .text-amber-300\/90 { color: rgba(252, 211, 77, 0.9); }
-        .text-amber-400 { color: #fbbf24; }
-        .text-yellow-300 { color: #fde047; }
-        .text-emerald-200 { color: #a7f3d0; }
-        .text-emerald-300 { color: #6ee7b7; }
-
-        .bg-slate-700 { background-color: #334155; }
-        .bg-slate-700\/70 { background-color: rgba(51, 65, 85, 0.7); }
-        .bg-slate-800 { background-color: #1e293b; }
-        .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
-        .bg-slate-900 { background-color: #0f172a; }
-        .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
-        .bg-slate-900\/85 { background-color: rgba(15, 23, 42, 0.85); }
-        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
-        .bg-slate-950\/55 { background-color: rgba(2, 6, 23, 0.55); }
-        .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
-        .bg-slate-950\/65 { background-color: rgba(2, 6, 23, 0.65); }
-        .bg-slate-950\/75 { background-color: rgba(2, 6, 23, 0.75); }
-        .bg-slate-950\/90 { background-color: rgba(2, 6, 23, 0.9); }
-        .bg-emerald-500 { background-color: #10b981; }
-        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
-        .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
-        .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
-        .bg-amber-400\/20 { background-color: rgba(251, 191, 36, 0.2); }
-        .bg-amber-500 { background-color: #f59e0b; }
-        .bg-sky-500 { background-color: #0ea5e9; }
-        .bg-\[\#0b1729\] { background-color: #0b1729; }
-
-        .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--g-from, #1e293b), var(--g-via, var(--g-from, #0f172a)), var(--g-to, #020617)); }
-        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--g-from, #1e293b), var(--g-via, var(--g-from, #0f172a)), var(--g-to, #020617)); }
-        .from-\[\#2a0b12\] { --g-from: #2a0b12; }
-        .via-\[\#111526\] { --g-via: #111526; }
-        .to-\[\#080c17\] { --g-to: #080c17; }
-        .from-rose-500 { --g-from: #f43f5e; }
-        .via-amber-400 { --g-via: #fbbf24; }
-        .to-emerald-400 { --g-to: #34d399; }
-        .from-sky-400 { --g-from: #38bdf8; }
-        .from-amber-400 { --g-from: #fbbf24; }
-        .to-rose-500 { --g-to: #f43f5e; }
-        .from-slate-700 { --g-from: #334155; }
-        .to-slate-900 { --g-to: #0f172a; }
-        .from-amber-500 { --g-from: #f59e0b; }
-        .to-rose-600 { --g-to: #e11d48; }
-        .from-emerald-500 { --g-from: #10b981; }
-        .to-teal-700 { --g-to: #0f766e; }
-        .to-teal-500 { --g-to: #14b8a6; }
-        .from-rose-600 { --g-from: #e11d48; }
-        .via-red-500 { --g-via: #ef4444; }
-        .to-amber-500 { --g-to: #f59e0b; }
-
-        .backdrop-blur-sm { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-        .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.45); }
-        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65); }
-        .shadow-\[0_0_50px_rgba\(239\,68\,68\,0\.28\)\] { box-shadow: 0 0 50px rgba(239, 68, 68, 0.28); }
-        .transition-all { transition: all 0.12s ease; }
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            display: block;
+            pointer-events: none;
+            z-index: 25;
+        }
 
         .glass-panel {
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(9, 14, 28, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.22);
         }
+
         .btn-3d {
-            transition: transform 0.08s ease, filter 0.08s ease;
-            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.3);
-            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
         }
         .btn-3d:active {
-            transform: translateY(2px) scale(0.97);
-            filter: brightness(1.12);
-            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+            transform: translateY(2px) scale(0.98);
         }
-        .nitro-glow {
-            box-shadow: 0 0 22px rgba(245, 158, 11, 0.45), 0 4px 0 rgba(127, 29, 29, 0.6);
-        }
-        #splashScreen {
-            background: radial-gradient(circle at 50% 25%, #1e1b4b 0%, #040712 72%);
-            transition: opacity 0.16s ease;
-        }
-        button { border: none; outline: none; font-family: inherit; }
 
-        @media (min-width: 640px) {
-            .sm\:flex { display: flex; }
-            .sm\:hidden { display: none; }
-            .sm\:p-4 { padding: 1rem; }
-            .sm\:p-5 { padding: 1.25rem; }
-            .sm\:p-6 { padding: 1.5rem; }
-            .sm\:gap-2 { gap: 0.5rem; }
-            .sm\:gap-2\.5 { gap: 0.625rem; }
-            .sm\:w-20 { width: 5rem; }
-            .sm\:w-24 { width: 6rem; }
-            .sm\:h-12 { height: 3rem; }
-            .sm\:h-20 { height: 5rem; }
-            .sm\:text-sm { font-size: 0.875rem; }
-            .sm\:text-lg { font-size: 1.125rem; }
-            .sm\:text-2xl { font-size: 1.5rem; }
-            .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.35); }
+            50% { box-shadow: 0 0 38px rgba(249, 115, 22, 0.65); }
+        }
+
+        .nitro-glow {
+            animation: pulseGlow 1.3s infinite ease-in-out;
         }
     </style>
 </head>
 <body>
+    <!-- Primary Pseudo-3D Highway Canvas -->
     <canvas id="gameCanvas"></canvas>
+
+    <!-- Victory Fireworks Overlay Canvas -->
     <canvas id="fxCanvas"></canvas>
 
-    <div id="splashScreen" class="fixed inset-0 z-50 flex items-center justify-center p-5">
-        <div class="w-full max-w-md space-y-5">
-            <div class="flex items-center justify-between">
-                <div class="px-3.5 py-2 rounded-2xl border border-rose-500/40 bg-slate-900/90 text-rose-300 text-[11px] font-extrabold tracking-widest uppercase leading-tight">
-                    OFFLINE<br>EDITION
+    <!-- Instant Non-Blocking Splash Screen -->
+    <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-5 bg-[#060913] transition-opacity duration-200 cursor-pointer">
+        <div class="w-full max-w-md flex flex-col items-center gap-5">
+            <!-- Top Badges -->
+            <div class="w-full flex items-center justify-between gap-3">
+                <div class="px-3.5 py-2 rounded-2xl border border-amber-400/50 bg-[#0e162b] text-amber-300 text-[11px] font-extrabold tracking-widest uppercase leading-tight">
+                    PLAY STUDIO<br>EDITION
                 </div>
                 <div class="px-3.5 py-2 rounded-2xl border border-sky-400/40 bg-[#0b1729] text-sky-300 text-[11px] font-extrabold tracking-widest uppercase leading-tight text-right">
                     60FPS<br>HIGHWAY
                 </div>
             </div>
 
+            <!-- Red Racing Car SVG Banner -->
             <div class="w-full rounded-3xl overflow-hidden border border-rose-500/40 bg-gradient-to-br from-[#2a0b12] via-[#111526] to-[#080c17] shadow-[0_0_50px_rgba(239,68,68,0.28)] p-4">
                 <svg viewBox="0 0 420 175" class="w-full h-auto block" aria-label="Red Racing Car Banner">
                     <defs>
@@ -333,11 +122,13 @@
                 </svg>
             </div>
 
+            <!-- Brand Title -->
             <div class="text-center space-y-1">
                 <h1 class="text-4xl font-black tracking-tight text-white">RACING CAR <span class="text-rose-400">INDIA</span></h1>
                 <p class="text-xs font-bold tracking-widest uppercase text-slate-400">3D Expressway Grid • Unlimited Levels</p>
             </div>
 
+            <!-- Instant 100% Progress Bar -->
             <div class="w-full space-y-1.5">
                 <div class="flex items-center justify-between text-xs font-bold">
                     <span id="splashStatus" class="text-slate-300">Ready</span>
@@ -351,6 +142,7 @@
         </div>
     </div>
 
+    <!-- Top HUD (During Active Race & Pause) -->
     <header id="hudTop" class="hidden fixed top-0 inset-x-0 z-20 p-3 sm:p-4 flex items-start justify-between gap-2 pointer-events-none">
         <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
             <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-2.5 shadow-lg">
@@ -392,18 +184,19 @@
         </div>
 
         <div class="flex items-center gap-2 pointer-events-auto">
-            <button id="hudSoundBtn" type="button" class="glass-panel btn-3d rounded-2xl px-3 py-2 text-xs font-extrabold text-slate-100">
+            <button id="hudSoundBtn" type="button" class="glass-panel btn-3d rounded-2xl px-3 py-2 text-xs font-extrabold text-slate-100 hover:border-sky-400/60">
                 🔊 ON
             </button>
-            <button id="hudSettingsBtn" type="button" class="glass-panel btn-3d rounded-2xl px-3 py-2 text-xs font-extrabold text-amber-300">
+            <button id="hudSettingsBtn" type="button" class="glass-panel btn-3d rounded-2xl px-3 py-2 text-xs font-extrabold text-amber-300 hover:border-amber-400/60">
                 ⚙️
             </button>
-            <button id="hudPauseBtn" type="button" class="glass-panel btn-3d rounded-2xl px-3.5 py-2 text-xs font-extrabold text-white">
+            <button id="hudPauseBtn" type="button" class="glass-panel btn-3d rounded-2xl px-3.5 py-2 text-xs font-extrabold text-white hover:border-rose-400/60">
                 ⏸
             </button>
         </div>
     </header>
 
+    <!-- Bottom Controls Overlay (Always-Visible GAS, BRAKE, NITRO & Steering) -->
     <div id="controlsOverlay" class="hidden fixed inset-x-0 bottom-0 z-20 p-3 sm:p-5 pointer-events-none">
         <div class="max-w-5xl mx-auto mb-2 flex items-center justify-between gap-2">
             <div class="sm:hidden glass-panel rounded-xl px-3 py-1 flex items-baseline gap-1">
@@ -459,6 +252,7 @@
         </div>
     </div>
 
+    <!-- Main Start Menu Modal -->
     <div id="startModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
         <div class="glass-panel w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-700/70 space-y-5">
             <div class="text-center space-y-1">
@@ -489,10 +283,10 @@
                     ▶ START RACE (LEVEL <span id="startBtnLevel">1</span>)
                 </button>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button id="openLevelsBtn" type="button" class="btn-3d py-3 rounded-2xl bg-slate-800/90 text-amber-300 font-extrabold text-sm border border-amber-400/30">
+                    <button id="openLevelsBtn" type="button" class="btn-3d py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 text-amber-300 font-extrabold text-sm border border-amber-400/30">
                         ★ LEVELS
                     </button>
-                    <button id="openSettingsMenuBtn" type="button" class="btn-3d py-3 rounded-2xl bg-slate-800/90 text-sky-300 font-extrabold text-sm border border-sky-400/30">
+                    <button id="openSettingsMenuBtn" type="button" class="btn-3d py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 text-sky-300 font-extrabold text-sm border border-sky-400/30">
                         ⚙️ SETTINGS
                     </button>
                 </div>
@@ -504,6 +298,7 @@
         </div>
     </div>
 
+    <!-- Pause Modal -->
     <div id="pauseModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
         <div class="glass-panel w-full max-w-sm rounded-3xl p-6 space-y-4 text-center">
             <h3 class="text-2xl font-black text-white">RACE PAUSED</h3>
@@ -517,6 +312,7 @@
         </div>
     </div>
 
+    <!-- Settings Modal -->
     <div id="settingsModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
         <div class="glass-panel w-full max-w-md rounded-3xl p-6 space-y-4 border border-sky-400/30 max-h-[88dvh] overflow-y-auto">
             <div class="flex items-center justify-between">
@@ -524,6 +320,7 @@
                 <button id="closeSettingsBtn" type="button" class="btn-3d px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">✕ CLOSE</button>
             </div>
 
+            <!-- Sound Toggle -->
             <div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-4 flex items-center justify-between gap-3">
                 <div>
                     <div class="text-sm font-extrabold text-white">Sound (साउंड)</div>
@@ -534,6 +331,7 @@
                 </button>
             </div>
 
+            <!-- Control Mode Selector -->
             <div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-4 space-y-3">
                 <div>
                     <div class="text-sm font-extrabold text-white">Control Mode</div>
@@ -552,6 +350,7 @@
                 </p>
             </div>
 
+            <!-- Touch Pedals Swap -->
             <div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-4 flex items-center justify-between gap-3">
                 <div>
                     <div class="text-sm font-extrabold text-white">Swap Pedals</div>
@@ -562,6 +361,7 @@
                 </button>
             </div>
 
+            <!-- Custom Keyboard Remapper -->
             <div class="rounded-2xl bg-slate-900/85 border border-slate-800 p-4 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <div>
@@ -577,6 +377,7 @@
         </div>
     </div>
 
+    <!-- 3-Star Level Selector Modal -->
     <div id="levelsModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
         <div class="glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 border border-amber-400/30 max-h-[85dvh] flex flex-col">
             <div class="flex items-center justify-between gap-2">
@@ -598,6 +399,7 @@
         </div>
     </div>
 
+    <!-- End Race Modal (Victory / Crash / Defeat) -->
     <div id="endModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="glass-panel w-full max-w-sm rounded-3xl p-6 text-center space-y-3 border border-slate-700/80 shadow-2xl">
             <div id="endLevelBadge" class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 text-xs font-black tracking-widest uppercase">
@@ -614,7 +416,7 @@
                     NEXT ▶
                 </button>
             </div>
-            <button id="endMenuBtn" type="button" class="w-full py-2 text-xs font-bold text-slate-400" style="background:transparent;">
+            <button id="endMenuBtn" type="button" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-white">
                 मेनू
             </button>
         </div>
@@ -624,6 +426,7 @@
         (() => {
             'use strict';
 
+            // --- Persistence Keys & Defaults ---
             const STORAGE_KEY = 'racing_car_india_save_v1';
 
             const DEFAULT_SAVE = {
@@ -695,6 +498,7 @@
                 } catch (_) {}
             }
 
+            // --- DOM References ---
             const gameCanvas = document.getElementById('gameCanvas');
             const ctx = gameCanvas.getContext('2d');
             const fxCanvas = document.getElementById('fxCanvas');
@@ -716,6 +520,7 @@
             const levelsModal = document.getElementById('levelsModal');
             const endModal = document.getElementById('endModal');
 
+            // --- Highway Themes ---
             const THEMES = [
                 {
                     name: 'Night Express',
@@ -761,6 +566,7 @@
                 }
             ];
 
+            // --- Web Audio API Sound Engine ---
             const audio = {
                 ctx: null,
                 master: null,
@@ -919,6 +725,7 @@
                 }
             };
 
+            // --- Keybinds UI ---
             const ACTION_LABELS = {
                 gas: 'GAS',
                 brake: 'BRAKE',
@@ -955,6 +762,7 @@
                 });
             }
 
+            // --- Game State ---
             let viewportW = window.innerWidth;
             let viewportH = window.innerHeight;
             let gameState = 'menu';
@@ -1051,6 +859,7 @@
                 syncHUD();
             }
 
+            // --- Canvas Sizing ---
             function resizeCanvases() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 viewportW = window.innerWidth;
@@ -1065,6 +874,7 @@
                 fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
 
+            // --- UI Sync ---
             function totalEarnedStars() {
                 return Object.values(saveData.stars).reduce((sum, v) => sum + (Number(v) || 0), 0);
             }
@@ -1112,7 +922,7 @@
                     btn.type = 'button';
                     btn.disabled = !unlocked;
                     btn.className = unlocked
-                        ? 'btn-3d rounded-2xl p-3 bg-slate-900/90 border border-amber-400/35 flex flex-col items-center justify-center gap-1'
+                        ? 'btn-3d rounded-2xl p-3 bg-slate-900/90 hover:bg-slate-800 border border-amber-400/35 flex flex-col items-center justify-center gap-1'
                         : 'rounded-2xl p-3 bg-slate-950/60 border border-slate-800/60 opacity-50 flex flex-col items-center justify-center gap-1 cursor-not-allowed';
 
                     const starStr = '★'.repeat(stars) + '☆'.repeat(Math.max(0, 3 - stars));
@@ -1175,6 +985,7 @@
                 document.getElementById('nitroPct').textContent = `${nPct}%`;
             }
 
+            // --- Explosions & Fireworks ---
             function spawnExplosion(x, y, count = 34) {
                 for (let i = 0; i < count; i++) {
                     const angle = Math.random() * Math.PI * 2;
@@ -1213,6 +1024,7 @@
                 }
             }
 
+            // --- Simulation Update ---
             function update(dt) {
                 for (let i = particles.length - 1; i >= 0; i--) {
                     const p = particles[i];
@@ -1323,6 +1135,7 @@
                         const dGap = Math.abs(ai.distance - player.distance);
                         const lGap = Math.abs(ai.lanePos - player.lanePos);
                         if (dGap < 34 && lGap < 0.24) {
+                            // Distinguish player-initiated/frontal collision vs. AI rear-ending from behind.
                             const playerIsBehind = player.distance <= ai.distance - 6;
                             const relativeClosing = player.speed - ai.currentSpeed;
                             const playerHitAi = playerIsBehind || (relativeClosing > 18 && Math.abs(ai.distance - player.distance) < 22);
@@ -1339,6 +1152,7 @@
                                 document.getElementById('endNextBtn').classList.add('hidden');
                                 break;
                             } else {
+                                // Light bump/nudge only when an AI car rear-ends the player from behind.
                                 player.speed = Math.min(player.maxSpeed * 1.32, player.speed + 26);
                                 ai.currentSpeed = Math.max(80, ai.currentSpeed - 45);
                                 ai.distance = Math.min(player.distance - 36, ai.distance - 10);
@@ -1406,6 +1220,7 @@
                 syncHUD();
             }
 
+            // --- Pseudo-3D Highway Rendering ---
             function getCurveAt(dist) {
                 return Math.sin(dist * raceConfig.curveFreq) * raceConfig.curveAmp +
                        Math.cos(dist * raceConfig.curveFreq * 0.45) * (raceConfig.curveAmp * 0.4);
@@ -1655,6 +1470,7 @@
                 fxCtx.globalAlpha = 1;
             }
 
+            // --- Main Loop ---
             function gameLoop(timestamp) {
                 if (!lastTime) lastTime = timestamp;
                 const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
@@ -1669,6 +1485,7 @@
                 requestAnimationFrame(gameLoop);
             }
 
+            // --- Input Bindings ---
             function bindHoldButton(el, prop) {
                 const down = (e) => {
                     e.preventDefault();
@@ -1730,6 +1547,7 @@
                 input.tiltSteer = Math.max(-1.2, Math.min(1.2, gamma / 18));
             });
 
+            // --- Modal & Button Actions ---
             function toggleSound() {
                 saveData.soundOn = !saveData.soundOn;
                 persistSave();
@@ -1825,6 +1643,7 @@
             });
             document.getElementById('endMenuBtn').addEventListener('click', () => setGameState('menu'));
 
+            // --- Instant Non-Blocking Splash Dismissal ---
             let splashDismissed = false;
             function dismissSplash() {
                 if (splashDismissed) return;
